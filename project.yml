@@ -1,0 +1,56 @@
+name: Foldy
+options:
+  bundleIdPrefix: online.davidlam
+  deploymentTarget:
+    iOS: "27.2"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    DEVELOPMENT_TEAM: TA87799Z66
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Foldy:
+    type: application
+    platform: iOS
+    sources:
+      - Foldy
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: online.davidlam.Foldy
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Foldy
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_NSCameraUsageDescription: "Foldy runs the outside camera so the cover screen can light up for the player across from you, and to catch their face at the reveal. Nothing is recorded or saved."
+  FoldyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - FoldyTests
+    dependencies:
+      - target: Foldy
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: online.davidlam.FoldyTests
+schemes:
+  Foldy:
+    build:
+      targets:
+        Foldy: all
+        FoldyTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - FoldyTests
